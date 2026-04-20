@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Runtime data
+logs/
+queue/
+rendered/
+out/
+*.db
+*.sqlite
+*.sqlite3
+
+# Media/input assets (provide your own)
+photos/*
+!photos/.gitkeep
+logo.png
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
