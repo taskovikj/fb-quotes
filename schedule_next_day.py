@@ -12,7 +12,7 @@ load_dotenv(BASE / ".env", override=True)
 
 PAGE_ID = os.getenv("FB_PAGE_ID")
 TOKEN = os.getenv("FB_PAGE_TOKEN")
-TIMEZONE = os.getenv("SCHEDULE_TZ", "Europe/Skopje")
+TIMEZONE = os.getenv("SCHEDULE_TZ", "UTC")
 MAX_POSTS = int(os.getenv("BATCH_SIZE", "24"))
 HASHTAGS = os.getenv(
     "POST_HASHTAGS",

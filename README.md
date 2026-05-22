@@ -3,51 +3,83 @@
 Generate quote images locally, then publish or schedule them to a Facebook page.
 
 ## Features
+
 - Batch image generation from `quotes.txt`
-- Optional immediate post (`post_next.py`)
-- Next-day scheduler (`schedule_next_day.py`)
+- Background photo selection from `photos/`
+- Optional `logo.png` watermark
+- Immediate posting with `post_next.py`
+- Next-day scheduling with two-hour slots
 - Quote pool maintenance helpers
 - Optional Telegram low-quote alert
 
-## Setup
+## Requirements
+
+- Python 3.11+
+- Pillow
+- Facebook page ID and page access token
+
+## Install
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/taskovikj/fb-quotes.git
+cd fb-quotes
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Linux/macOS:
+
 ```bash
+git clone https://github.com/taskovikj/fb-quotes.git
+cd fb-quotes
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-## Required environment variables
-- `FB_PAGE_ID`
-- `FB_PAGE_TOKEN`
+Add your own content:
+
+- One quote per line in `quotes.txt`
+- Background images in `photos/`
+- Optional `logo.png` in the repo root
 
 ## Run
+
 Generate a batch:
+
 ```bash
-python3 generate_batch.py
+python generate_batch.py
 ```
 
-Schedule next day (every 2h slots):
+Schedule the generated queue for next day:
+
 ```bash
-python3 schedule_next_day.py
+python schedule_next_day.py
 ```
 
-Post one immediately:
+Post one image immediately:
+
 ```bash
-python3 post_next.py
+python post_next.py
 ```
 
-## Config notes
-Use `.env` to tune:
-- image size/font/wrap
-- batch size
-- timezone and scheduling rate-limit settings
-- hashtags
+## Helpers
 
-## Quote/content notes
-- Add one quote per line in `quotes.txt`
-- Put your own background photos in `photos/`
-- Optional `logo.png` watermark
+```bash
+python check_quotes_remaining.py
+python ensure_min_quotes.py
+python consume_quotes.py 24
+```
 
-## Safety
-Never commit real secrets. Keep tokens only in environment variables (`.env`).
+## Configuration
+
+Use `.env` to configure image size, font size, batch size, scheduling timezone, hashtags, and Facebook credentials.
+
+## License
+
+MIT License.
